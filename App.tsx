@@ -11,13 +11,23 @@ import {
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
 import AppNavigator from './src/navigation/AppNavigator';
+import NotificationBar from "./src/components/NotificationBar";
+import { useEffect } from "react";
+import BootSplash from "react-native-bootsplash";
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  useEffect(() => {
+    const hideBootSplash = async () => {
+        await BootSplash.hide({ fade: true });
+    };
+
+    hideBootSplash();
+  }, [])
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <StatusBar barStyle="dark-content" />
+      <NotificationBar />
       <NavigationContainer>
         <AppNavigator />
       </NavigationContainer>

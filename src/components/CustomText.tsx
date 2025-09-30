@@ -5,7 +5,7 @@ export default function CustomText(props: TextProps & { children: React.ReactNod
     return (
       <RNText
         {...props}
-        className={`${props.className}`}
+        className={`font-jakarta-regular ${props.className}`}
       >
         {props.children}
       </RNText>

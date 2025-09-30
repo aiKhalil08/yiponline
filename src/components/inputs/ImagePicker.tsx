@@ -21,7 +21,7 @@ export default function ImagePicker({ label, image, onChangeImage }: { label: st
 
     return (
         <View>
-            <CustomText className='text-sm font-medium text-gray-700 mb-2'>{label}</CustomText>
+            <CustomText className='text-sm !font-jakarta-medium text-gray-700 mb-2'>{label}</CustomText>
             <Pressable
                 onPress={handleChooseFromLibrary}
                 className='h-48 border border-dashed rounded-2xl border-gray-300 bg-gray-50'

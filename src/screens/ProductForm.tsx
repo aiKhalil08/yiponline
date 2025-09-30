@@ -1,6 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import React, { useState } from 'react'
-import ScreenContent from '../components/ScreenContent';
+import ScreenContent from '../components/layout/ScreenContent';
 import CustomTextInput from '../components/inputs/CustomTextInput';
 
 import { z } from 'zod'
@@ -19,7 +19,8 @@ const schema = z.object({
         .min(1, { message: "Please select your height unit" }),
     price: z
         .string()
-        .min(1, { message: "Please select your height unit" }),
+        .min(1, { message: "Please select your height unit" })
+        .regex(/^[0-9]+(\.[0-9]{2})?$/, { message: "Please enter a valid price" }),
 });
 
 type Data = z.infer<typeof schema>;
@@ -32,7 +33,9 @@ type ProductFormScreenProps = NativeStackScreenProps<
 export default function ProductForm({ navigation, route }: ProductFormScreenProps) {
     const productId = route.params?.productId;
 
+    const showNotification = useAppStore((state) => state.showNotification);
     const product = useAppStore((state) => state.products.find((product) => product.id === productId));
+    const products = useAppStore((state) => state.products);
 
     const [data, setData] = useState<Data & { photo: Asset | null }>({
         name: product?.name || '',
@@ -67,23 +70,29 @@ export default function ProductForm({ navigation, route }: ProductFormScreenProp
         const newProduct: Product = {
             id: new Date().getTime(),
             name: data.name,
-            price: parseInt(data.price),
+            price: parseFloat(data.price),
         };
 
         if (data.photo) newProduct.photo = data.photo
 
         if (productId) {
             updateProduct(productId, newProduct);
+            showNotification("Product updated successfully");
         } else {
             addProduct(newProduct);
+            if (products.length === 4) {
+                showNotification("Product limit reached! This is your 5th product.", true);
+            } else {
+                showNotification("Product added successfully");
+            }
         }
         navigation.goBack();
     }
 
     return (
         <ScreenContent>
-            <View className='flex-1 justify-between'>
-                <View className='gap-6'>
+            <View className='flex-1 justify-between gap-6'>
+                <ScrollView contentContainerStyle={{ gap: 24 }} showsVerticalScrollIndicator={false}>
                     <ImagePicker
                         label="Product Photo"
                         image={data.photo}
@@ -103,7 +112,7 @@ export default function ProductForm({ navigation, route }: ProductFormScreenProp
                         onChangeText={(text) => handleChange("price", text)}
                         error={errors.price}
                     />
-                </View>
+                </ScrollView>
                 <CustomButton
                     onPress={handleAddProduct}
                     title={`${productId ? "Update" : "Add"} Product`}

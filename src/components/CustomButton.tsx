@@ -16,7 +16,7 @@ export default function CustomButton({ onPress, title, icon, disabled }: { onPre
         >
             <Pressable onPress={onPress} className='w-full flex-row py-4 rounded-xl items-center justify-center gap-2' disabled={disabled}>
                 {icon}
-                <CustomText className='text-white font-semibold'>{title}</CustomText>
+                <CustomText className='text-white !font-jakarta-semibold'>{title}</CustomText>
             </Pressable>
         </LinearGradient>
     )

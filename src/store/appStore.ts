@@ -1,11 +1,12 @@
 import { create } from "zustand";
-import ProductSlice from "../types/ProductSlice";
+import { createProductSlice, ProductSlice } from "./productSlice";
+import { createNotificationSlice, NotificationSlice } from "./notificationSlice";
 
-const useAppStore = create<ProductSlice>((set) => ({
-    products: [],
-    addProduct: (product) => set((state) => ({ products: [...state.products, product] })),
-    removeProduct: (id) => set((state) => ({ products: state.products.filter((product) => product.id !== id) })),
-    updateProduct: (id, product) => set((state) => ({ products: state.products.map((p) => (p.id === id ? product : p)) })),
-}));
+const useAppStore = create<ProductSlice & NotificationSlice>()(
+    (...a) => ({
+        ...createProductSlice(...a),
+        ...createNotificationSlice(...a),
+    })
+);
 
 export default useAppStore;

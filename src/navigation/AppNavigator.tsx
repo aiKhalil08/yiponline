@@ -3,6 +3,8 @@ import React from 'react'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import Home from '../screens/Home';
 import AddProduct from '../screens/ProductForm';
+import CustomText from '../components/CustomText';
+import ScreenHeader from '../components/layout/ScreenHeader';
 
 export type AppStackParamList = {
     Home: undefined;
@@ -16,11 +18,17 @@ export default function AppNavigator() {
         <AppStack.Navigator
             initialRouteName='Home'
             screenOptions={{
-                
+                header: ScreenHeader
             }}
         >
             <AppStack.Screen name="Home" component={Home} />
-            <AppStack.Screen name="ProductForm" options={{ title: 'Add Product' }} component={AddProduct} />
+            <AppStack.Screen
+                name="ProductForm"
+                component={AddProduct}
+                options={(props) => ({
+                    title: props.route.params?.productId ? "Edit Product" : "Add Product",
+                })}
+            />
         </AppStack.Navigator>
     )
 }

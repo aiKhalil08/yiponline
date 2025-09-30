@@ -2,9 +2,9 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppStackParamList } from '../navigation/AppNavigator';
-import ScreenContent from '../components/ScreenContent';
+import ScreenContent from '../components/layout/ScreenContent';
 import useAppStore from '../store/appStore';
-import ProductList from '../components/ProductList';
+import ProductList from '../components/product/ProductList';
 import { Package, Plus } from 'lucide-react-native';
 import EmptyContent from '../components/EmptyContent';
 import CustomButton from '../components/CustomButton';
@@ -30,7 +30,10 @@ export default function Home({ navigation }: HomeScreenProps) {
                         <ProductList products={products} onEdit={(product) => navigation.navigate('ProductForm', { productId: product.id })} />
                     )
                 }
-                <CustomButton onPress={() => navigation.navigate('ProductForm')} title="Add Product" icon={<Plus size={24} color="white" />} />
+                {
+                    products.length < 5 &&
+                    <CustomButton onPress={() => navigation.navigate('ProductForm')} title="Add Product" icon={<Plus size={20} color="white" />} />
+                }
             </View>
         </ScreenContent>
     )
